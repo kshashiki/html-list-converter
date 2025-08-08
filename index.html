@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>箇条書きをHTMLリストに変換</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      padding: 20px;
+      max-width: 600px;
+      margin: auto;
+    }
+    textarea, select, button {
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      font-size: 1em;
+    }
+    pre {
+      background: #f4f4f4;
+      padding: 10px;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <h1>箇条書き → HTMLリスト変換</h1>
+
+  <label for="listType">リストの種類:</label>
+  <select id="listType">
+    <option value="ul">● 箇条書き（ul）</option>
+    <option value="ol">1. 順序付き（ol）</option>
+  </select>
+
+  <label for="inputText">箇条書きテキスト（行ごとに1項目）:</label>
+  <textarea id="inputText" rows="10" placeholder="- りんご\n- みかん\n- ぶどう"></textarea>
+
+  <button onclick="convertToList()">HTMLに変換</button>
+
+  <h2>変換結果（HTML）</h2>
+  <pre id="outputHTML"></pre>
+  <button onclick="copyToClipboard()">コピー</button>
+
+  <script>
+    function convertToList() {
+      const input = document.getElementById('inputText').value;
+      const type = document.getElementById('listType').value;
+      const lines = input.split('\n').map(line => line.trim()).filter(line => line);
+      const html = `<${type}>\n` +
+        lines.map(line => `  <li>${line.replace(/^[-*●・\d\.]+/, '').trim()}</li>`).join('\n') +
+        `\n</${type}>`;
+      document.getElementById('outputHTML').textContent = html;
+    }
+
+    function copyToClipboard() {
+      const output = document.getElementById('outputHTML').textContent;
+      navigator.clipboard.writeText(output).then(() => {
+        alert("コピーしました！");
+      });
+    }
+  </script>
+</body>
+</html>
